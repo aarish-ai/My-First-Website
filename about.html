@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Skills</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function toggleMenu(id) {
+      const menu = document.getElementById(id);
+      if (menu.style.maxHeight) {
+        menu.style.maxHeight = null; // collapse smoothly
+        const bars = menu.querySelectorAll('.skill-bar-fill');
+        bars.forEach(bar => bar.style.width = "0"); // reset bars
+      } else {
+        menu.style.maxHeight = menu.scrollHeight + "px"; // expand smoothly
+        const bars = menu.querySelectorAll('.skill-bar-fill');
+        // animate after a tiny delay
+        setTimeout(() => {
+          bars.forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            bar.style.width = width;
+          });
+        }, 100);
+      }
+    }
+  </script>
+</head>
+<body class="about">
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="interactive.html">Interactive</a>
+</nav>
+
+<h1>My Skills</h1>
+
+<div class="skills-container">
+
+  <!-- PYTHON -->
+  <div class="skill-box" onclick="toggleMenu('python')">
+    <h2>Python</h2>
+    <ul id="python" class="dropdown">
+      <li>Basic Concepts
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+      </li>
+      <li>OOP
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+      </li>
+      <li>Basic ML
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="45%"></div></div>
+      </li>
+      <li>Pandas
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="50%"></div></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- PROBLEM SOLVER -->
+  <div class="skill-box" onclick="toggleMenu('problem')">
+    <h2>Problem Solving</h2>
+    <ul id="problem" class="dropdown">
+      <li>Logical Thinker
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+      </li>
+      <li>Step by Step Solver
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="70%"></div></div>
+      </li>
+      <li>Determined
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Web DevelopMent -->
+  <div class="skill-box" onclick="toggleMenu('webdev')">
+  <h2>Web Development</h2>
+  <ul id="webdev" class="dropdown">
+    <li>HTML
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+    </li>
+    <li>CSS
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+    </li>
+    <li>JavaScript
+      <div class="skill-bar"><div class="skill-bar-fill" data-width="20%"></div></div>
+    </li>
+  </ul>
+  </div> 
+
+  <!-- GRAPHIC DESIGNER -->
+  <div class="skill-box" onclick="toggleMenu('design')">
+    <h2>Graphic Designing</h2>
+    <ul id="design" class="dropdown">
+      <li>Canva & Photoshop
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+      </li>
+      <li>Posters
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+      </li>
+      <li>Covers
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="75%"></div></div>
+      </li>
+      <li>Thumbnails
+        <div class="skill-bar"><div class="skill-bar-fill" data-width="90%"></div></div>
+      </li>
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>

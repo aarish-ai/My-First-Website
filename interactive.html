@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Interactive Page</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ------------------ Canvas ------------------ */
+    .interactive-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    /* ------------------ Theme/Mood Button ------------------ */
+    #themeChanger {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(45deg,#ff9a9e,#fad0c4);
+      color: #fff;
+      transition: background 0.5s;
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 50px;
+      color: #fff;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 170px;
+      background-color: #0a3d62;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 30px;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      margin: 15px 0;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      transform: scale(1.2);
+      color: #00cec9;
+    }
+  </style>
+</head>
+<body class="interactive">
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="interactive.html">Interactive</a>
+</nav>
+
+<h1>Interactive Particle Page</h1>
+
+<!-- Mood/Color Changer -->
+<button id="themeChanger">Change Mood Theme</button>
+
+<!-- Canvas for Particles -->
+<canvas class="interactive-canvas" id="bgCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
